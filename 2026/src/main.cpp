@@ -63,7 +63,8 @@ int main(int argc, char* argv[]) {
             }
 
             found_day = true;
-            std::string answer = run_solution(std::cin);
+            std::fstream input_file_stream{input_file};
+            std::string answer = run_solution(input_file_stream);
             fmt::print(
                 fmt::fg(fmt::color::green) | fmt::emphasis::bold,
                 "Answer: ");
