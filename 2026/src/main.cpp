@@ -8,10 +8,12 @@
 
 import days.core;
 import days.solutions.day1;
+import days.solutions.day2;
 
 int main(int argc, char* argv[]) {
     constexpr auto solutions = std::to_array<days::core::solution>({
-        days::solutions::day1
+        days::solutions::day1,
+        days::solutions::day2
     });
 
     argparse::ArgumentParser program("aoc2026");
