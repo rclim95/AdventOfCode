@@ -86,9 +86,11 @@ std::string part2(std::istream& istream) {
     constexpr std::array<char, 6> optimal_visit = { 'r', 'v', 'b', 'g', 'y', 'o' };
     char current_waypoint = 'r';
     int total_distance = 0;
-    for (const auto& target_waypoint : optimal_visit) {
+    for (const auto& target_waypoint: optimal_visit) {
         if (waypoint_frequency.contains(target_waypoint)) {
-            auto current_waypoint_it = std::ranges::find_if(waypoints, [current_waypoint] (const auto& wp) { return std::get<0>(wp) == current_waypoint; });
+            auto current_waypoint_it = std::ranges::find_if(waypoints, [current_waypoint](const auto& wp) {
+                return std::get<0>(wp) == current_waypoint;
+            });
             int distance_from_current = 0;
 
             // Move to that waypoint, calculating the total distance traveled, wrapping around
@@ -121,5 +123,5 @@ std::string part2(std::istream& istream) {
 }
 
 export namespace days::solutions {
-    export constexpr core::solution day2 = { .day = 2, .part1 = part1, .part2 = part2 };
+    constexpr core::solution day2 = { .day = 2, .part1 = part1, .part2 = part2 };
 }

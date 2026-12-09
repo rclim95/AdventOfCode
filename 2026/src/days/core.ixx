@@ -12,8 +12,7 @@ export namespace days::core {
     /**
      * Encapsulates an Advent of Code solution.
      */
-    struct solution
-    {
+    struct solution {
         /**
          * The day that this solution is for.
          */
@@ -30,16 +29,14 @@ export namespace days::core {
         SolutionFunc part2;
     };
 
-
     /**
      * Represents an exception that is thrown indicating a solution hasn't been implemented (yet).
      */
-    class solution_not_implemented : public std::logic_error
-    {
+    class solution_not_implemented : public std::logic_error {
     public:
         /**
          * Constructor.
          */
-        solution_not_implemented() : std::logic_error("Solution not yet implemented.") { }
+        solution_not_implemented() : std::logic_error("Solution not yet implemented.") {}
     };
 }

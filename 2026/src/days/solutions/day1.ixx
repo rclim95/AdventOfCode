@@ -29,11 +29,13 @@ int product_of_top_three_ids(std::istream& input, ComparisonFunc comparer) {
 
     // Sort the frequency from greatest to least.
     auto frequency_tuple = frequency |
-        std::views::transform([] (const auto& kv) { return std::make_tuple(kv.second, kv.first); });
-    auto frequency_tuple_list = std::vector<std::tuple<int, int>>(
+            std::views::transform([](const auto& kv) {
+                return std::make_tuple(kv.second, kv.first);
+            });
+    auto frequency_tuple_list = std::vector<std::tuple<int, int> >(
         std::ranges::begin(frequency_tuple),
         std::ranges::end(frequency_tuple));
-        std::ranges::sort(
+    std::ranges::sort(
         frequency_tuple_list,
         [comparer](const auto& a, const auto& b) {
             const int first_frequency = std::get<0>(a);
@@ -53,17 +55,21 @@ int product_of_top_three_ids(std::istream& input, ComparisonFunc comparer) {
 std::string part1(std::istream& input) {
     const int result = product_of_top_three_ids(
         input,
-        [](const int& first, const int& second) { return first > second; });
+        [](const int& first, const int& second) {
+            return first > second;
+        });
     return std::to_string(result);
 }
 
 std::string part2(std::istream& input) {
     const int result = product_of_top_three_ids(
         input,
-        [](const int& first, const int& second) { return first < second; });
+        [](const int& first, const int& second) {
+            return first < second;
+        });
     return std::to_string(result);
 }
 
 export namespace days::solutions {
-    export constexpr core::solution day1 = { .day = 1, .part1 = part1, .part2 = part2 };
+    constexpr core::solution day1 = { .day = 1, .part1 = part1, .part2 = part2 };
 }
