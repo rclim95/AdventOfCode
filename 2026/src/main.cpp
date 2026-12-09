@@ -1,4 +1,5 @@
 #include <array>
+#include <chrono>
 #include <iostream>
 #include <string>
 
@@ -70,7 +71,12 @@ int main(int argc, char* argv[]) {
 
             found_day = true;
             std::fstream input_file_stream{ input_file };
+
+            const auto start = std::chrono::high_resolution_clock::now();
             std::string answer = run_solution(input_file_stream);
+            const auto end = std::chrono::high_resolution_clock::now();
+            const auto duration_ms = std::chrono::duration_cast<std::chrono::milliseconds>(end - start);
+
             fmt::print(
                 fmt::fg(fmt::color::green) | fmt::emphasis::bold,
                 "Answer: ");
@@ -78,6 +84,13 @@ int main(int argc, char* argv[]) {
                 fmt::fg(fmt::color::green),
                 "{}",
                 answer);
+            fmt::print(
+                fmt::fg(fmt::color::cyan) | fmt::emphasis::bold,
+                "Time:   ");
+            fmt::println(
+                fmt::fg(fmt::color::cyan),
+                "{}",
+                duration_ms);
             break;
         }
 
