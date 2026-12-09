@@ -9,24 +9,37 @@ export module days.core;
 export namespace days::core {
     using SolutionFunc = std::string(*)(std::istream&);
 
-    /// <summary>
-    /// Encapsulates an Advent of Code solution.
-    /// </summary>
+    /**
+     * Encapsulates an Advent of Code solution.
+     */
     struct solution
     {
-        /// <summary>
-        /// The day that this solution is for.
-        /// </summary>
+        /**
+         * The day that this solution is for.
+         */
         int day;
 
-        /// <summary>
-        /// The function that will solve Part 1 for the current day.
-        /// </summary>
+        /**
+         * The function that will solve Part 1 for the current day.
+         */
         SolutionFunc part1;
 
-        /// <summary>
-        /// The function that will solve Part 2 for the current day.
-        /// </summary>
+        /**
+         * The function that will solve Part 2 for the current day.
+         */
         SolutionFunc part2;
+    };
+
+
+    /**
+     * Represents an exception that is thrown indicating a solution hasn't been implemented (yet).
+     */
+    class solution_not_implemented : public std::logic_error
+    {
+    public:
+        /**
+         * Constructor.
+         */
+        solution_not_implemented() : std::logic_error("Solution not yet implemented.") { }
     };
 }

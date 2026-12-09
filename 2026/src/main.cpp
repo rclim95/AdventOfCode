@@ -83,6 +83,17 @@ int main(int argc, char* argv[]) {
             return 2;
         }
     }
+    catch (const days::core::solution_not_implemented&) {
+        fmt::print(
+            fmt::fg(fmt::color::orange),
+            "Error: This particular problem is ");
+        fmt::print(
+            fmt::fg(fmt::color::orange) | fmt::emphasis::italic,
+            "waiting");
+        fmt::println(
+            fmt::fg(fmt::color::orange),
+            " to be implemented.");
+    }
     catch (const std::exception& err) {
         fmt::println(
             fmt::fg(fmt::color::orange_red),
