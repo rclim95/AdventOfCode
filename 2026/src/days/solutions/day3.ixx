@@ -106,7 +106,74 @@ std::string part1(std::istream& istream) {
 }
 
 std::string part2(std::istream& istream) {
-    throw days::core::solution_not_implemented();
+    int squares = 0;
+    auto trees = tree_positions(istream);
+
+    // Figure out the maximum width and height of trees
+    const int max_col = std::ranges::max(trees |
+        std::views::transform([] (const auto& t) { return std::get<0>(t); }));
+    const int max_row = std::ranges::max(trees |
+    std::views::transform([] (const auto& t) { return std::get<1>(t); }));
+
+    for (auto it = trees.begin(); it != trees.end(); ++it) {
+        const auto [current_row, current_col] = *it;
+        const int max_left = current_col;
+        const int max_right = max_col - current_col;
+
+        // Now that we know the maximum left and maximum right distance, use that to calculate
+        // what the second point that could represent a rotated square with the current tree
+        // we're looking at.
+        const auto is_relevant_point =
+            [current_row, current_col, max_left, max_right](const auto& t) {
+                const auto [other_row, other_col] = t;
+
+                // Why do we do this? This is because max_left would give us the maximum height
+                // that the square could be rotated, whereas max_right would give us the maximum
+                // side length that the square could be rotated.
+                return other_row >= current_row && other_col > current_col &&
+                       other_row <= current_row + max_left && other_col <= current_col + max_right;
+            };
+
+        const auto& others = trees |
+                std::views::filter(is_relevant_point) |
+                std::ranges::to<std::vector>();
+        for (const auto& [other_row, other_col] : others) {
+
+            // Figure out the remaining points that would make up the square and check for their
+            // existence.
+            const int offset_x = other_col - current_col;
+            const int offset_y = other_row - current_row;
+
+            // Given the following rotated square:
+            // ...A....         A = {current_row, current_col}
+            // ......C.         C = {other_row, other_col}
+            // .B......         D = {other_row + offset_x, other_col - offset_y}
+            // ....D...         B = {current_row + offset_x, current_col - offset_x}
+            //
+            // We need to verify that B and D exists in our trees for us to consider it a square
+            // position, given points A and C (which we already found).
+            const std::array<Position, 2> points_to_check = {
+                std::make_tuple(other_row + offset_x, other_col - offset_y),
+                std::make_tuple(current_row + offset_x, current_col - offset_y)
+            };
+            bool found_all_tree = true;
+            for (const auto& point : points_to_check) {
+                if (const auto point_it = std::ranges::find(trees, point);
+                    point_it == trees.end()) {
+                    // One of the points we need is missing--break out.
+                    found_all_tree = false;
+                    break;
+                }
+            }
+
+            if (found_all_tree) {
+                // All points were found--add to our count.
+                squares++;
+            }
+        }
+    }
+
+    return std::to_string(squares);
 }
 
 export namespace days::solutions {
